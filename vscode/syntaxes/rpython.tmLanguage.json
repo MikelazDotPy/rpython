@@ -1,0 +1,5 @@
+{
+  "name": "RPython",
+  "scopeName": "source.rpython",
+  "patterns": [{ "include": "source.python" }]
+}

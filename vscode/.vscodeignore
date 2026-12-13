@@ -1,0 +1,5 @@
+.vscodeignore
+*.vsix
+sync.js
+test/**
+node_modules/**

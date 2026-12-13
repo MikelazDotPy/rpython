@@ -1,0 +1,52 @@
+{
+  "name": "rpython",
+  "displayName": "RPython · Python на русском",
+  "description": "Синтаксис .rpy с русскими ключевыми словами и встроенными функциями из проекта.",
+  "publisher": "rpython-local",
+  "license": "UNLICENSED",
+  "version": "0.1.1",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [{
+      "id": "rpython",
+      "aliases": ["RPython", "Русский Python"],
+      "extensions": [".rpy"],
+      "configuration": "./language-configuration.json",
+      "icon": { "light": "./icons/python-light.svg", "dark": "./icons/python-dark.svg" }
+    }],
+    "grammars": [{
+      "language": "rpython",
+      "scopeName": "source.rpython",
+      "path": "./syntaxes/rpython.tmLanguage.json"
+    }],
+    "configurationDefaults": {
+      "[rpython]": { "editor.semanticHighlighting.enabled": true }
+    },
+    "semanticTokenTypes": [
+      { "id": "rpyConstant", "description": "Логические значения и None" },
+      { "id": "rpyControl", "description": "Управление потоком выполнения", "superType": "keyword" },
+      { "id": "rpyDeclaration", "description": "Объявление класса или функции", "superType": "keyword" },
+      { "id": "rpyLogical", "description": "Словесные операторы", "superType": "operator" }
+    ],
+    "semanticTokenScopes": [{
+      "language": "rpython",
+      "scopes": {
+        "rpyControl": ["keyword.control.flow.python"],
+        "rpyConstant": ["constant.language.python"],
+        "rpyDeclaration": ["storage.type.function.python"],
+        "rpyLogical": ["keyword.operator.logical.python"],
+        "function.defaultLibrary": ["support.function.builtin.python"],
+        "class.defaultLibrary": ["support.type.python"],
+        "function.declaration": ["entity.name.function.python"],
+        "class.declaration": ["entity.name.type.class.python"]
+      }
+    }]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "sync": "node sync.js",
+    "package": "npm run sync && npm test && npx --yes @vscode/vsce@4.1.1 package --no-dependencies --skip-license --allow-missing-repository"
+  }
+}
